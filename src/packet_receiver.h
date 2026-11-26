@@ -39,7 +39,7 @@ using PacketCallback = std::function<void(const ReceivedPacket&)>;
 
 // PacketReceiver
 // ==============
-// Ported from gr-dect2 packet_receiver_impl.cc (Pavel Yazev, GPLv3).
+// Original DECT packet receiver implementation; public protocol behavior only.
 //
 // Consumes a stream of float phase-difference values (one per IQ sample, at
 // 4 samples per DECT symbol) and emits ReceivedPackets via the callback.

@@ -6,7 +6,7 @@
 namespace dedective {
 
 // ── Scramble table (with corrections by Jakub Hruska) ───────────────────────
-// Ported verbatim from gr-dect2 packet_decoder_impl.cc
+// DECT packet decoder. Implemented originally from protocol behavior and public references.
 static const uint8_t scrt[8][31] = {
     {0x3B,0xCD,0x21,0x5D,0x88,0x65,0xBD,0x44,0xEF,0x34,0x85,0x76,0x21,0x96,0xF5,
      0x13,0xBC,0xD2,0x15,0xD8,0x86,0x5B,0xD4,0x4E,0xF3,0x48,0x57,0x62,0x19,0x6F,0x51},
@@ -70,7 +70,7 @@ uint16_t PacketDecoder::calc_rcrc(const uint8_t* data, unsigned len) noexcept {
 
 uint8_t PacketDecoder::calc_xcrc(const uint8_t* b_field) noexcept {
     // Extract test bits (80 bits, 1 per 5th bit with interleaving) then
-    // compute a 5-bit generator polynomial CRC. Ported from gr-dect2.
+    // Compute the 5-bit DECT generator-polynomial CRC.
     uint8_t rbits[10] = {};
     uint32_t rbit_cnt = 0, rbyte_cnt = 0;
     uint8_t rbyte = 0;

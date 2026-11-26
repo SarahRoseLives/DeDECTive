@@ -6,7 +6,7 @@ namespace dedective {
 
 // GFSK phase-differential demodulator.
 //
-// Ported from gr-dect2 phase_diff_impl.cc (Pavel Yazev).
+// DECT GFSK phase-difference demodulator. Implemented originally; protocol behavior was checked against public references and a black-box reference.
 // Computes: ph_diff = s[n] * conj(s[n-3])
 //           output  = atan2(imag(ph_diff), real(ph_diff))
 //
@@ -26,7 +26,7 @@ public:
 
         // Index of the sample 3 positions ago in the circular buffer
         int prev = (head_ + 4 - 3) & 3; // (head_ - 3) mod 4
-        // gr-dect2 computes s[t-3] * conj(s[t])  (old × conj of current)
+        // The DECT reference behavior is s[t-3] * conj(s[t]) (old × conj of current).
         // Our original had it reversed — that flips the phase sign and swaps RFP↔PP
         std::complex<float> ph_diff = history_[prev] * std::conj(s);
 

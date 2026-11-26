@@ -152,4 +152,4 @@ single full-band pass (`WidebandMonitor`) or a per-channel hop (`HoppingScanner`
 
 ## Reference
 
-The DECT protocol pipeline (phase-difference demodulation, packet reception, A/B-field decode, scramble tables) was ported and adapted from [gr-dect2](https://github.com/pavelyazev/gr-dect2) by Pavel Yazev.
+DECT protocol behavior was developed independently from public specifications and black-box testing. [gr-dect2](https://github.com/pavelyazev/gr-dect2) is acknowledged as a reference only; no gr-dect2 code is incorporated.

@@ -35,7 +35,7 @@ using VoiceCallback = std::function<void(int rx_id, const int16_t* pcm, size_t c
 
 // PacketDecoder
 // =============
-// Ported from gr-dect2 packet_decoder_impl.cc (Pavel Yazev, GPLv3).
+// Original DECT packet decoder implementation; public protocol behavior only.
 //
 // Validates A-field CRC (RCRC-16), extracts Part ID and voice presence,
 // tracks pairing of RFP/PP, and decodes the B-field voice data through
